@@ -197,14 +197,16 @@ public final class MainActivity extends Activity {
                             .format(java.time.format.DateTimeFormatter.ofPattern("HH:mm:ss"))
                             + " IST · One-minute candles");
                     if (includeStatus) {
-                        status.setText("Connected · live quote and candles", GREEN);
+                        status.setText("Connected · live quote and candles");
+                        status.setTextColor(GREEN);
                     }
                 });
             } catch (Exception exception) {
                 runOnUiThread(() -> {
                     if (dashboardOpen && api == active) {
                         if (includeStatus) {
-                            status.setText("Market data error: " + safeMessage(exception), RED);
+                            status.setText("Market data error: " + safeMessage(exception));
+                            status.setTextColor(RED);
                         } else {
                             updated.setText("Refresh failed: " + safeMessage(exception));
                         }
@@ -225,7 +227,8 @@ public final class MainActivity extends Activity {
         String expiry = expiryInput.getText().toString().trim().toUpperCase(Locale.ROOT);
         if (!EXPIRY_FORMAT.matcher(expiry).matches()) {
             if (showErrors) {
-                status.setText("Enter expiry like 30DEC2026.", RED);
+                status.setText("Enter expiry like 30DEC2026.");
+                status.setTextColor(RED);
             }
             return;
         }
@@ -250,13 +253,15 @@ public final class MainActivity extends Activity {
                         addOptionRow(quote.strike, quote.type, quote.ltp,
                                 quote.openInterest, quote.impliedVolatility, false);
                     }
-                    status.setText("Option chain updated for " + expiry + ".", GREEN);
+                    status.setText("Option chain updated for " + expiry + ".");
+                    status.setTextColor(GREEN);
                     lastChainUpdate = System.currentTimeMillis();
                 });
             } catch (Exception exception) {
                 runOnUiThread(() -> {
                     if (dashboardOpen && api == active && showErrors) {
-                        status.setText("Option-chain error: " + safeMessage(exception), RED);
+                        status.setText("Option-chain error: " + safeMessage(exception));
+                        status.setTextColor(RED);
                     }
                 });
             }
